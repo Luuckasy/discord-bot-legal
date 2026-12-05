@@ -17,7 +17,7 @@
 <body>
 <nav><a href="terms">Terms of Service</a><a href="privacy">Privacy Policy</a></nav>
 <h1>Privacy Policy</h1>
-<p class="muted">Index-Tan &middot; Last updated 2026-11-23</p>
+<p class="muted">Index-Tan &middot; Last updated 2026-12-05</p>
 
 <p>This policy explains what data the Index-Tan Discord application ("the bot") processes, why, and how
 long it is kept.</p>
@@ -76,8 +76,12 @@ e-mail addresses, server member lists or presence/activity status.</p>
   <li>To help the staff moderate: to learn the server rules, to summarize how the staff applies them
       (which kind of infraction received which action, without names), and to point out, for the staff
       to review, messages in community channels that may break a rule or show that someone may be at
-      risk (for example talk of self-harm). These are only suggestions: the bot never punishes, deletes
-      messages or contacts anyone, and every decision is made by a person on the staff.</li>
+      risk (for example talk of self-harm). In servers where the staff turned on active moderation, the bot
+      also acts on clear violations: it deletes the message, warns the author in the channel and by direct
+      message, and applies a timeout that grows with repeated warnings (scam links from accounts younger
+      than 7 days lead to a ban). Every action is posted in a staff-only log with the message text and can
+      be undone by the staff; appeals go through the server's ticket channel. In other servers these are
+      only suggestions and every decision is made by a person on the staff.</li>
   <li>To relay bug reports and player activity from our Roblox games to the development team's
       Discord channels.</li>
 </ul>
@@ -98,6 +102,10 @@ second model reviews a sample of this work against the same messages, to check i
 <p>For moderation, the text of the rules channels and of the listed moderation channels is sent to the
 AI services after usernames, mentions and IDs are removed. A name written inside free text may remain in
 what is sent; it is not kept in the results.</p>
+<p>For active moderation, new messages of the community channels (mentions removed, links reduced to the
+site name), with up to three earlier messages of the same channel as context, are sent to the AI services
+in small batches; serious cases are checked a second time by another model. The checks for scam links,
+spam, invites and mass mentions run inside the bot, without AI.</p>
 
 <h2>4. Storage and retention</h2>
 <ul>
@@ -127,6 +135,9 @@ what is sent; it is not kept in the results.</p>
       (infraction type, action, duration), staff decisions and the bot's own observations, and the
       anonymous topics of what the community asks, likes and complains about are kept while useful; they
       contain no usernames or IDs.</li>
+  <li>Active moderation keeps, for each warning, only the user ID, the rule category, the points and the
+      time, for <b>30 days</b>, to apply the escalation. The staff log message (with the text of the removed
+      message) stays in a staff-only channel of that server, under the server's control.</li>
   <li>The developers see these summaries in a private web dashboard served by the bot on Railway and
       protected by a password. The copy of the summaries it shows is kept only in the service's memory.</li>
   <li>Messages remain in Discord under Discord's own <a href="https://discord.com/privacy">Privacy

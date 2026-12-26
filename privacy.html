@@ -17,7 +17,7 @@
 <body>
 <nav><a href="terms">Terms of Service</a><a href="privacy">Privacy Policy</a></nav>
 <h1>Privacy Policy</h1>
-<p class="muted">Index-Tan &middot; Last updated 2026-12-05</p>
+<p class="muted">Index-Tan &middot; Last updated 2026-12-24</p>
 
 <p>This policy explains what data the Index-Tan Discord application ("the bot") processes, why, and how
 long it is kept.</p>
@@ -42,10 +42,22 @@ long it is kept.</p>
       are removed automatically before this text is processed. Member join, leave and name-change logs
       are never read.</li>
   <li><b>Replies</b> the bot sends on behalf of the developers in the bug-report and suggestion channels.</li>
+  <li><b>Levels</b>, only in the servers where the staff turned them on: for each member who earns XP, the Discord user
+      ID, total and weekly XP, the number of messages that counted, the minutes spent in voice channels and the dates of
+      the last activity (for the daily bonus and the daily voice limit). Message text is never stored for levels. Once a
+      minute the bot looks at who is in each voice channel and whether they are muted or deafened, to count voice
+      minutes; this state is not stored, only the minutes. The bot also reads the member's roles and account creation
+      date to apply the staff's level settings (roles without XP, role bonuses and the minimum account age).</li>
+  <li><b>Gifts, giveaways and the points shop</b>, only in the servers where the staff turned them on: the Roblox user ID
+      and username of the player who gets an in-game reward (typed by the staff, by a member who joins a giveaway or by a
+      member who buys in the shop, and checked on Roblox's public user service), the Discord user ID of who gave it, joined
+      or bought, the rewards, the dates and whether the game delivered it. For the shop, also each member's points balance
+      (earned with level XP), the points spent and the items bought, and the age of the member's Discord account (to stop
+      new alt accounts).</li>
 </ul>
 <p>Apart from the moderation channels listed by the developer, the bot does not read staff-only
 channels, tickets, private threads or direct messages. We do not collect passwords, payment information,
-e-mail addresses, server member lists or presence/activity status.</p>
+e-mail addresses, server member lists or presence/activity status (online status or what you are playing).</p>
 
 <h2>2. How we use it</h2>
 <ul>
@@ -84,6 +96,14 @@ e-mail addresses, server member lists or presence/activity status.</p>
       only suggestions and every decision is made by a person on the staff.</li>
   <li>To relay bug reports and player activity from our Roblox games to the development team's
       Discord channels.</li>
+  <li>In servers with levels turned on: to give XP for messages and for time in voice channels (muted members, people
+      alone in a channel and very long sessions earn little or nothing), to show the /rank, /profile, /top and /levels
+      commands (the level cards are drawn on the bot's server from the member's current Discord name and avatar, which
+      are not stored), to announce level-ups and to give the roles the staff set for each level. Spam, repeated or meaningless messages
+      do not earn XP, and a moderation warning pauses XP for a while.</li>
+  <li>In servers with gifts, giveaways or the shop turned on: to deliver an in-game reward once to the Roblox account that
+      was typed, to run giveaways (entries, a random draw and the winners' announcement) and to let members spend the
+      points they earned with level XP on rewards (/shop).</li>
 </ul>
 <p>We do not sell data, show ads, build profiles, or use Discord data to train or fine-tune AI models.</p>
 
@@ -94,11 +114,18 @@ e-mail addresses, server member lists or presence/activity status.</p>
 <p>To classify and group reports, the text of messages from those channels (and the text they reply
 to), the channel name and the reaction counts are sent to the AI services. The result decides how a
 report is listed in the developers' task list and whether the bot asks for missing details.</p>
-<p>For the hourly community summary, the text of the messages of that hour from the community channels
-(mentions removed, links reduced to the site name) and up to six attached images per hour are sent to
-the AI services. Each image is only described in one sentence (for example "game screen showing a
-connection error"); people in photos are not identified, and the image is not saved. From time to time a
-second model reviews a sample of this work against the same messages, to check its accuracy.</p>
+<p>For the hourly community summary, the mood score and the topics are worked out by the bot itself, with fixed
+word lists and without AI. Once per hour with messages (twice when the first answer comes back incomplete), the text of
+that hour from the community channels (mentions removed, links reduced to the site name, empty chatter and repeated
+messages left out, up to about 32,000 characters) is sent to the AI services, only to point out possible exploits of the
+game and possible violations of the server rules, to rewrite in short form, without names, the questions about the game
+that got an answer, and to tell which of the most used words are things of the game. When an hour is far from normal, at most once
+a day per server, a sample of its messages is also sent to get a short written summary. Images are not sent
+for this summary. If the developer turns this mode off, the AI services write the whole summary instead: they
+receive the text of the messages of the hour and up to six attached images per hour; each image is only
+described in one sentence (for example "game screen showing a connection error"), people in photos are not
+identified, and the image is not saved. From time to time a second model reviews a sample of the automated
+work against the same messages, to check its accuracy.</p>
 <p>For moderation, the text of the rules channels and of the listed moderation channels is sent to the
 AI services after usernames, mentions and IDs are removed. A name written inside free text may remain in
 what is sent; it is not kept in the results.</p>
@@ -106,6 +133,9 @@ what is sent; it is not kept in the results.</p>
 site name), with up to three earlier messages of the same channel as context, are sent to the AI services
 in small batches; serious cases are checked a second time by another model. The checks for scam links,
 spam, invites and mass mentions run inside the bot, without AI.</p>
+<p>For levels, when the staff turns on the AI check, short batches of messages that already passed the bot's own spam
+checks are sent to the AI services (mentions removed, no usernames or IDs) only to tell whether each one is real
+conversation or text written just to earn XP. The answer only changes how much XP the message gives; it is not stored.</p>
 
 <h2>4. Storage and retention</h2>
 <ul>
@@ -126,9 +156,12 @@ spam, invites and mass mentions run inside the bot, without AI.</p>
   <li>The knowledge base keeps short rewritten questions and the staff's answers, with a link to the
       staff message, while the information is still useful for the game. It contains no usernames or
       IDs.</li>
-  <li>For each answer the bot gives, it keeps its own answer, a short rewrite of the question made by the
-      AI service (no usernames or IDs), links to the question and the answer, and the number of ✅ and ❌
-      ratings for up to <b>30 days</b>, so the developers can fix wrong answers.</li>
+  <li>When the bot passes a question to the staff, it keeps the Discord user ID of who asked it, and of anyone else
+      who asked the same, for about <b>6 hours</b>, to tell them when the staff answers.</li>
+  <li>For each answer the bot gives, it keeps a one-way code of the question (its text cannot be read back), links to the question and the
+      answer, and the number of ✅ and ❌ ratings for up to <b>30 days</b>, so the developers can fix wrong answers. The general question,
+      rewritten by the AI service without usernames, IDs or the player's own text, and the bot's answer to it join the knowledge base and stay
+      there while the information is still right for the game, so the same question can be answered again without the AI service.</li>
   <li>Messages from moderation channels are kept only in the bot's memory for up to 2 hours and 10
       minutes. Messages pointed out for staff review are kept as a short description with a link to the
       message for up to <b>90 days</b>. The learned rules, the anonymous summary of how the staff punishes
@@ -140,6 +173,34 @@ spam, invites and mass mentions run inside the bot, without AI.</p>
       message) stays in a staff-only channel of that server, under the server's control.</li>
   <li>The developers see these summaries in a private web dashboard served by the bot on Railway and
       protected by a password. The copy of the summaries it shows is kept only in the service's memory.</li>
+  <li><b>Staff website.</b> The server staff (the people with a staff role in the game's Discord server, and the
+      team members the server owners or admins invite) can sign in to a private staff website served by the bot on Railway,
+      with a single-use link the bot sends only to them through its <code>/indextan</code> command, or with
+      "Sign in with Discord" (Discord OAuth2 with only the <code>identify</code> scope: the site reads the Discord user ID,
+      name and avatar once, revokes Discord's token right away and never stores it; access still comes from the staff
+      role, checked by the bot). On the site they
+      see the reports, suggestions, exploit alerts, community summaries, moderation actions and bot answers that the
+      bot already keeps as described above, for the same periods; the site does not collect any new data about
+      players and shows player text only as plain text. Server admins and owners can also ask an AI assistant on the
+      site (Claude, by Anthropic, the same AI the bot already uses) about this data: it reads only what that staff
+      member can already see, the question and the data it reads are sent to Anthropic to write the answer, and the
+      conversation is kept for <b>7 days</b>. For the staff members who use it, the site keeps their
+      Discord user ID, display name, avatar link and staff role (people without a staff role are not kept). That
+      record is deleted the next time the bot checks the person and sees that the role is gone (when they sign in,
+      while their session is rechecked, when a notification is prepared for them, or when they use
+      <code>/indextan</code>); and a former staff member who never comes back and is not checked again has the
+      record deleted automatically <b>30 days</b> after the last check (the bot sweeps for this when it starts and
+      every 6 hours), unless they still have a live session or an invite. An invite (the invited person's user ID, the role given, who invited and when)
+      stays until a server owner or admin removes it. Sessions last up to 7 days, or 24 hours without use (only a
+      fingerprint of the session cookie and the browser type are kept). If they turn on notifications, the push address of their browser until they turn it off. Every
+      change made on the site (and every refused attempt) is written to an audit log with the staff member's
+      Discord user ID and name, the action, its target and the time, so the server owners can see who did what;
+      older entries are removed when the log reaches its size limit.</li>
+  <li>Level data (XP, counts and dates, no message text) is kept on the bot's server while levels are used in that
+      server. The staff can reset a member's level; ask the server staff, or contact us, to have your level data deleted.</li>
+  <li>Gift records are kept for up to 180 days, giveaway entries for 60 days after the giveaway ends and shop purchases for
+      90 days; points balances while the shop is used in that server. Ask the server staff, or contact us, to have this data
+      deleted.</li>
   <li>Messages remain in Discord under Discord's own <a href="https://discord.com/privacy">Privacy
       Policy</a> until they are deleted by their author or the server staff.</li>
 </ul>
